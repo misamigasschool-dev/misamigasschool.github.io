@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Presente de subjuntivo — тренажёр</title>
+<meta name="claude:search" content="Интерактивный тренажёр по испанскому (Испания): presente de subjuntivo. Три режима: спряжение глаголов (правильные, неправильные, с приставками) с проверкой и объяснением ошибок, выбор формы в предложении (желания, эмоции, контраст с индикативом) и устойчивые пожелания вроде que tengas buen viaje. Похож на карточки-флэшкарты для изучения языка.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--fg:#1f2430;--mut:#6b7280;--card:#fff;--bd:#e3dccf;--ac:#c2410c;--okc:#15803d;--okb:#dcfce7;--noc:#b91c1c;--nob:#fee2e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15171c;--fg:#eceef2;--mut:#9aa1ae;--card:#1f232b;--bd:#323846;--ac:#fb923c;--okc:#4ade80;--okb:#14351f;--noc:#f87171;--nob:#3b1616}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15171c;--fg:#eceef2;--mut:#9aa1ae;--card:#1f232b;--bd:#323846;--ac:#fb923c;--okc:#4ade80;--okb:#14351f;--noc:#f87171;--nob:#3b1616}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:560px;margin:0 auto;padding:16px}
+h1{font:700 24px/1.2 Georgia,serif;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+.m{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.m b{display:block;font-size:18px;margin-bottom:2px}.m span{color:var(--mut);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mut);font-size:14px}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin-bottom:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.link{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;padding:0}
+.chip{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--bd);color:var(--mut);margin-bottom:10px}
+.verb{font:700 32px Georgia,serif}.ru{color:var(--mut);margin-bottom:10px}
+.tense{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.pr{font:600 22px Georgia,serif;color:var(--ac);margin:4px 0 14px}
+input[type=text]{width:100%;box-sizing:border-box;font:22px Georgia,serif;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--fg)}
+input[type=text]:focus{outline:none;border-color:var(--ac)}
+.acc{display:flex;gap:6px;margin:10px 0}.acc button{flex:1;padding:8px 0;font-size:18px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.go{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:600 16px inherit;cursor:pointer}
+.go.sec{background:none;border:1px solid var(--bd);color:var(--fg);margin-top:8px}
+.s{font:20px/1.5 Georgia,serif;margin-bottom:14px}.gap{border-bottom:2px solid var(--ac);padding:0 6px;color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--fg);font:18px Georgia,serif;cursor:pointer}
+.opt.ok{border-color:var(--okc);background:var(--okb)}.opt.no{border-color:var(--noc);background:var(--nob)}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.fb b{display:block;margin-bottom:2px}
+.big{font:700 44px Georgia,serif;text-align:center;margin:8px 0}
+ul{padding-left:18px;margin:6px 0}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PR=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
+const NOTE={
+r:'Правильный глагол: основа формы yo (hablo → habl-) + «обратные» окончания: -ar → -e, -er/-ir → -a.',
+x:'Полностью нерегулярный глагол — формы нужно выучить наизусть.',
+g:'Основа берётся от формы yo на -go (tengo → teng-) и сохраняется во всех лицах.',
+sp:'Нерегулярная основа sep- во всех лицах: sepa, sepas, sepa…',
+v:'Основа ve- + окончания -a: vea, veas, vea, veamos, veáis, vean.',
+ei:'Корень e→ie в yo, tú, él, ellos. В nosotros и vosotros корень не меняется (ударение не на нём).',
+ue:'Корень o→ue в yo, tú, él, ellos. В nosotros и vosotros корень не меняется.',
+sen:'e→ie (o→ue) в yo, tú, él, ellos, но в nosotros и vosotros e→i (o→u): sintamos, durmáis.',
+i:'e→i во всех лицах, включая nosotros и vosotros: pidamos, pidáis.',
+ig:'e→i во всех лицах + gu→g перед a: siga, sigamos.',
+j:'e→i во всех лицах + g→j перед a (звук [x]): elija, elijamos.',
+c:'c→qu перед e, чтобы сохранить звук [k]: busque.',
+g2:'g→gu перед e, чтобы сохранить звук [g]: llegue.',
+z:'z→c перед e: cruce.',
+ez:'Смена корня (e→ie / o→ue, кроме nosotros и vosotros) + z→c перед e.',
+gj:'g→j перед a (звук [x]): coja, cojamos.',
+cz:'c→z перед a (после согласной): venza.',
+zc:'Основа от формы yo на -zco (conozco → conozc-) во всех лицах.',
+y:'У глаголов на -uir i→y перед гласной: construya.',
+jg:'u→ue (кроме nosotros и vosotros) + g→gu перед e: juegue, juguemos.',
+ac:'Ударение на i/u в yo, tú, él, ellos (envíe), но без ударения в nosotros и vosotros (enviemos, enviéis).',
+gu:'gu→gü перед e, чтобы u читалось: averigüe.'};
+const RAW=`hablar|говорить|habl|r
+comer|есть|com|r
+vivir|жить|viv|r
+trabajar|работать|trabaj|r
+beber|пить|beb|r
+escribir|писать|escrib|r
+abrir|открывать|abr|r
+aprender|учить|aprend|r
+cantar|петь|cant|r
+comprar|покупать|compr|r
+leer|читать|le|r
+correr|бегать|corr|r
+decidir|решать|decid|r
+bailar|танцевать|bail|r
+vender|продавать|vend|r
+ayudar|помогать|ayud|r
+ser|быть|sea,seas,sea,seamos,seáis,sean|x
+estar|находиться|esté,estés,esté,estemos,estéis,estén|x
+ir|идти, ехать|vaya,vayas,vaya,vayamos,vayáis,vayan|x
+dar|давать|dé,des,dé,demos,deis,den|x
+haber|иметься (вспомогат.)|haya,hayas,haya,hayamos,hayáis,hayan|x
+saber|знать|sep|sp
+ver|видеть|ve|v
+tener|иметь|teng|g
+venir|приходить|veng|g
+poner|класть|pong|g
+salir|выходить|salg|g
+hacer|делать|hag|g
+decir|говорить, сказать|dig|g
+traer|приносить|traig|g
+oír|слышать|oig|g
+caer|падать|caig|g
+detener|задерживать|deteng|g|tener
+mantener|поддерживать|manteng|g|tener
+contener|содержать|conteng|g|tener
+sostener|держать, поддерживать|sosteng|g|tener
+convenir|подходить|conveng|g|venir
+prevenir|предотвращать|preveng|g|venir
+proponer|предлагать|propong|g|poner
+suponer|предполагать|supong|g|poner
+imponer|навязывать|impong|g|poner
+deshacer|разбирать|deshag|g|hacer
+satisfacer|удовлетворять|satisfag|g|hacer
+predecir|предсказывать|predig|g|decir
+contradecir|противоречить|contradig|g|decir
+pensar|думать|piens;pens|ei
+querer|хотеть|quier;quer|ei
+cerrar|закрывать|cierr;cerr|ei
+entender|понимать|entiend;entend|ei
+perder|терять|pierd;perd|ei
+recomendar|рекомендовать|recomiend;recomend|ei
+poder|мочь|pued;pod|ue
+volver|возвращаться|vuelv;volv|ue
+encontrar|находить|encuentr;encontr|ue
+contar|рассказывать, считать|cuent;cont|ue
+recordar|помнить|recuerd;record|ue
+mostrar|показывать|muestr;mostr|ue
+sentir|чувствовать|sient;sint|sen
+dormir|спать|duerm;durm|sen
+morir|умирать|muer;mur|sen
+preferir|предпочитать|prefier;prefir|sen
+mentir|лгать|mient;mint|sen
+pedir|просить|pid|i
+servir|служить, подавать|sirv|i
+repetir|повторять|repit|i
+seguir|следовать, продолжать|sig|ig
+conseguir|добиваться|consig|ig|seguir
+perseguir|преследовать|persig|ig|seguir
+elegir|выбирать|elij|j
+corregir|исправлять|corrij|j
+buscar|искать|busqu|c
+sacar|вынимать|saqu|c
+tocar|трогать, играть (на инстр.)|toqu|c
+explicar|объяснять|expliqu|c
+llegar|приезжать|llegu|g2
+pagar|платить|pagu|g2
+apagar|выключать|apagu|g2
+entregar|вручать|entregu|g2
+cruzar|пересекать|cruc|z
+organizar|организовывать|organic|z
+empezar|начинать|empiec;empec|ez
+comenzar|начинать|comienc;comenc|ez
+almorzar|обедать|almuerc;almorc|ez
+coger|брать|coj|gj
+escoger|выбирать|escoj|gj
+dirigir|руководить|dirij|gj
+proteger|защищать|protej|gj
+vencer|побеждать|venz|cz
+convencer|убеждать|convenz|cz|vencer
+conocer|знать (кого-то)|conozc|zc
+parecer|казаться|parezc|zc
+ofrecer|предлагать|ofrezc|zc
+conducir|водить|conduzc|zc
+producir|производить|produzc|zc
+traducir|переводить|traduzc|zc
+construir|строить|construy|y
+huir|убегать|huy|y
+incluir|включать|incluy|y
+destruir|разрушать|destruy|y
+jugar|играть|juegu;jugu|jg
+enviar|отправлять|enví;envi|ac
+continuar|продолжать|continú;continu|ac
+actuar|действовать|actú;actu|ac
+confiar|доверять|confí;confi|ac
+averiguar|выяснять|averigü|gu`;
+const RAW2=`amar|любить|r
+andar|ходить|r
+anotar|записывать|r
+arreglar|чинить|r
+ahorrar|копить|r
+alquilar|арендовать|r
+aceptar|принимать|r
+acompañar|сопровождать|r
+acabar|заканчивать|r
+adorar|обожать|r
+animar|подбадривать|r
+aprovechar|использовать|r
+avisar|предупреждать|r
+besar|целовать|r
+borrar|стирать|r
+brillar|сиять|r
+cambiar|менять|r
+caminar|идти пешком|r
+cenar|ужинать|r
+charlar|болтать|r
+cocinar|готовить еду|r
+colaborar|сотрудничать|r
+comentar|комментировать|r
+conversar|беседовать|r
+cuidar|заботиться|r
+dejar|оставлять|r
+desayunar|завтракать|r
+descansar|отдыхать|r
+disfrutar|наслаждаться|r
+dibujar|рисовать|r
+durar|длиться|r
+ensayar|репетировать|r
+enseñar|преподавать|r
+entrar|входить|r
+esperar|ждать, надеяться|r
+estudiar|учиться|r
+evitar|избегать|r
+fumar|курить|r
+ganar|выигрывать|r
+gastar|тратить|r
+gritar|кричать|r
+guardar|хранить|r
+gustar|нравиться|r
+imaginar|представлять|r
+informar|сообщать|r
+intentar|пытаться|r
+invitar|приглашать|r
+lavar|мыть|r
+levantar|поднимать|r
+limpiar|убирать|r
+llamar|звонить|r
+llevar|нести, носить|r
+llorar|плакать|r
+mandar|посылать|r
+mirar|смотреть|r
+molestar|беспокоить|r
+nadar|плавать|r
+necesitar|нуждаться|r
+olvidar|забывать|r
+ordenar|приводить в порядок|r
+pasar|проходить, проводить|r
+pasear|прогуливаться|r
+preguntar|спрашивать|r
+preparar|готовить|r
+presentar|представлять|r
+prestar|одалживать|r
+quedar|оставаться|r
+quitar|убирать, снимать|r
+regalar|дарить|r
+regresar|возвращаться|r
+respetar|уважать|r
+revisar|проверять|r
+saludar|здороваться|r
+terminar|заканчивать|r
+tirar|бросать|r
+tratar|пытаться, обращаться|r
+usar|использовать|r
+viajar|путешествовать|r
+visitar|посещать|r
+votar|голосовать|r
+admirar|восхищаться|r
+apoyar|поддерживать|r
+alegrar|радовать|r
+encantar|очаровывать|r
+comprender|понимать|r
+creer|верить, считать|r
+deber|быть должным|r
+depender|зависеть|r
+esconder|прятать|r
+meter|класть внутрь|r
+prometer|обещать|r
+responder|отвечать|r
+romper|ломать|r
+sorprender|удивлять|r
+sufrir|страдать|r
+temer|бояться|r
+toser|кашлять|r
+ofender|обижать|r
+poseer|владеть|r
+suceder|происходить|r
+barrer|подметать|r
+coser|шить|r
+asistir|посещать|r
+añadir|добавлять|r
+admitir|допускать|r
+compartir|делиться|r
+cumplir|выполнять|r
+describir|описывать|r
+discutir|спорить|r
+dividir|делить|r
+existir|существовать|r
+insistir|настаивать|r
+imprimir|печатать|r
+omitir|пропускать|r
+partir|уезжать|r
+permitir|разрешать|r
+persuadir|убеждать|r
+unir|соединять|r
+transmitir|передавать|r
+resumir|кратко излагать|r
+aplaudir|аплодировать|r
+cubrir|покрывать|r
+arrancar|вырывать, заводить|c
+atacar|нападать|c
+calificar|оценивать|c
+clasificar|классифицировать|c
+comunicar|сообщать|c
+dedicar|посвящать|c
+educar|воспитывать|c
+fabricar|производить|c
+indicar|указывать|c
+justificar|оправдывать|c
+marcar|отмечать|c
+modificar|изменять|c
+pescar|ловить рыбу|c
+publicar|публиковать|c
+practicar|практиковать|c
+sacrificar|жертвовать|c
+significar|значить|c
+simplificar|упрощать|c
+verificar|проверять|c
+aplicar|применять|c
+secar|сушить|c
+aparcar|парковать|c
+chocar|сталкиваться|c
+colocar|помещать|c
+criticar|критиковать|c
+destacar|выделять|c
+cargar|грузить|g2
+castigar|наказывать|g2
+investigar|исследовать|g2
+juzgar|судить|g2
+navegar|плавать, сёрфить|g2
+obligar|обязывать|g2
+otorgar|предоставлять|g2
+tragar|глотать|g2
+madrugar|вставать рано|g2
+agregar|добавлять|g2
+delegar|делегировать|g2
+alargar|удлинять|g2
+divulgar|распространять|g2
+encargar|поручать|g2
+ligar|связывать|g2
+abrazar|обнимать|z
+alcanzar|достигать|z
+aterrizar|приземляться|z
+avanzar|продвигаться|z
+cazar|охотиться|z
+garantizar|гарантировать|z
+lanzar|бросать|z
+memorizar|запоминать|z
+realizar|осуществлять|z
+reemplazar|заменять|z
+rechazar|отвергать|z
+utilizar|использовать|z
+analizar|анализировать|z
+autorizar|разрешать|z
+amenazar|угрожать|z
+gozar|наслаждаться|z
+rezar|молиться|z
+recoger|собирать|gj
+exigir|требовать|gj
+fingir|притворяться|gj
+surgir|возникать|gj
+sumergir|погружать|gj
+afligir|огорчать|gj
+emerger|появляться|gj
+converger|сходиться|gj
+ejercer|осуществлять, практиковать|cz
+esparcir|рассеивать|cz
+zurcir|штопать|cz
+agradecer|благодарить|zc
+aparecer|появляться|zc
+crecer|расти|zc
+desaparecer|исчезать|zc
+desconocer|не знать|zc
+establecer|устанавливать|zc
+merecer|заслуживать|zc
+nacer|рождаться|zc
+obedecer|подчиняться|zc
+padecer|страдать|zc
+permanecer|оставаться|zc
+pertenecer|принадлежать|zc
+florecer|цвести|zc
+lucir|блестеть|zc
+entristecer|огорчать|zc
+enriquecer|обогащать|zc
+fortalecer|укреплять|zc
+favorecer|благоприятствовать|zc
+amanecer|рассветать|zc
+anochecer|темнеть|zc
+envejecer|стареть|zc
+introducir|вводить|zc
+reducir|сокращать|zc
+deducir|выводить|zc
+seducir|соблазнять|zc
+reproducir|воспроизводить|zc
+inducir|побуждать|zc
+relucir|сверкать|zc
+rejuvenecer|молодеть|zc
+empobrecer|беднеть|zc
+concluir|заключать|y
+contribuir|способствовать|y
+distribuir|распределять|y
+excluir|исключать|y
+sustituir|заменять|y
+atribuir|приписывать|y
+constituir|составлять|y
+disminuir|уменьшать|y
+influir|влиять|y
+instruir|обучать|y
+obstruir|преграждать|y
+fluir|течь|y
+restituir|возвращать|y
+diluir|разбавлять|y
+proseguir|продолжать|ig
+guiar|вести|ac
+esquiar|кататься на лыжах|ac
+fiar|доверять|ac
+variar|меняться|ac
+vaciar|опорожнять|ac
+enfriar|охлаждать|ac
+ampliar|расширять|ac
+criar|растить|ac
+evaluar|оценивать|ac
+graduar|градуировать|ac
+situar|размещать|ac
+efectuar|осуществлять|ac
+acentuar|подчёркивать|ac
+fotografiar|фотографировать|ac
+desviar|отклонять|ac
+apaciguar|успокаивать|gu
+aguar|разбавлять водой|gu
+atestiguar|свидетельствовать|gu
+desaguar|осушать|gu
+despertar|будить|ei
+sentar|усаживать|ei
+gobernar|управлять|ei
+apretar|сжимать|ei
+confesar|признаваться|ei
+defender|защищать|ei
+atender|обслуживать, внимать|ei
+encender|включать, зажигать|ei
+extender|распространять|ei
+tender|протягивать|ei
+ascender|подниматься|ei
+descender|спускаться|ei
+calentar|нагревать|ei
+concertar|договариваться|ei
+temblar|дрожать|ei
+merendar|полдничать|ei
+quebrar|ломать|ei
+sembrar|сеять|ei
+acertar|угадывать|ei
+atravesar|пересекать|ei
+desatender|пренебрегать|ei
+alentar|ободрять|ei
+arrendar|сдавать в аренду|ei
+comprobar|проверять|ue
+probar|пробовать|ue
+aprobar|одобрять, сдавать|ue
+soñar|мечтать, видеть сны|ue
+costar|стоить|ue
+demostrar|демонстрировать|ue
+devolver|возвращать|ue
+resolver|решать|ue
+mover|двигать|ue
+morder|кусать|ue
+volar|летать|ue
+sonar|звучать|ue
+acordar|договариваться|ue
+acostar|укладывать|ue
+consolar|утешать|ue
+disolver|растворять|ue
+doler|болеть|ue
+envolver|заворачивать|ue
+renovar|обновлять|ue
+rodar|катиться|ue
+soltar|отпускать|ue
+tostar|поджаривать|ue
+apostar|ставить, спорить|ue
+convertir|превращать|sen
+divertir|развлекать|sen
+sugerir|предлагать|sen
+advertir|предупреждать|sen
+herir|ранить|sen
+hervir|кипеть|sen
+invertir|вкладывать|sen
+referir|относить, рассказывать|sen
+consentir|разрешать|sen
+disentir|не соглашаться|sen
+requerir|требовать|sen
+transferir|переводить|sen
+digerir|переваривать|sen
+interferir|мешать|sen
+presentir|предчувствовать|sen
+resentir|ощущать боль от|sen
+revertir|возвращать в прежнее|sen
+pervertir|развращать|sen
+vestir|одевать|i
+competir|соревноваться|i
+medir|измерять|i
+despedir|провожать, увольнять|i
+impedir|препятствовать|i
+gemir|стонать|i
+concebir|зачинать|i
+rendir|приносить результат|i
+derretir|растапливать|i
+regir|управлять|j
+tropezar|спотыкаться|ez
+forzar|принуждать|ez
+esforzar|напрягать|ez
+reforzar|усиливать|ez
+caber|помещаться|quepa,quepas,quepa,quepamos,quepáis,quepan|x
+valer|стоить|valg|g
+equivaler|быть равным|equivalg|g|valer
+retener|удерживать|reteng|g|tener
+entretener|развлекать|entreteng|g|tener
+abstener|воздерживаться|absteng|g|tener
+obtener|получать|obteng|g|tener
+oponer|возражать|opong|g|poner
+exponer|выставлять|expong|g|poner
+componer|сочинять|compong|g|poner
+disponer|располагать|dispong|g|poner
+reponer|восполнять|repong|g|poner
+posponer|откладывать|pospong|g|poner
+anteponer|ставить впереди|antepong|g|poner
+intervenir|вмешиваться|interveng|g|venir
+provenir|происходить|proveng|g|venir
+devenir|становиться|deveng|g|venir
+rehacer|переделывать|rehag|g|hacer
+bendecir|благословлять|bendig|g|decir
+maldecir|проклинать|maldig|g|decir
+sobresalir|выделяться|sobresalg|g|salir
+distraer|отвлекать|distraig|g|traer
+atraer|привлекать|atraig|g|traer
+contraer|сокращать, заразиться|contraig|g|traer
+extraer|извлекать|extraig|g|traer
+sustraer|вычитать|sustraig|g|traer
+recaer|снова падать|recaig|g|caer
+decaer|ослабевать|decaig|g|caer
+asir|хватать|asg|g
+prever|предвидеть|prev|v|ver
+entrever|смутно видеть|entrev|v|ver`;
+const dv=(i,c)=>{const s=i.slice(0,-2),E=/e([^e]*)$/,O=/o([^o]*)$/,ch=(x,m)=>x.replace(/([eo])([^eo]*)$/,(a,v,r)=>m[v]+r);
+ switch(c){case'r':return s;case'ei':return s.replace(E,'ie$1')+';'+s;case'ue':return s.replace(O,'ue$1')+';'+s;
+ case'sen':return ch(s,{e:'ie',o:'ue'})+';'+ch(s,{e:'i',o:'u'});case'i':return s.replace(E,'i$1');
+ case'c':return s.slice(0,-1)+'qu';case'g2':return s+'u';case'z':return s.slice(0,-1)+'c';case'gj':return s.slice(0,-1)+'j';
+ case'cz':return s.slice(0,-1)+'z';case'zc':return s.slice(0,-1)+'zc';case'y':return s+'y';
+ case'ig':return s.replace(E,'i$1').slice(0,-1);case'j':return s.replace(E,'i$1').slice(0,-1)+'j';
+ case'ez':return ch(s,{e:'ie',o:'ue'}).replace(/z$/,'c')+';'+s.replace(/z$/,'c');
+ case'ac':return s.slice(0,-1)+{i:'í',u:'ú'}[s.slice(-1)]+';'+s;case'gu':return s.slice(0,-1)+'ü'}};
+const V=(RAW+'\n'+RAW2).split('\n').map(l=>{let[inf,ru,rt,cat,base]=l.split('|');if(cat===undefined){cat=rt;rt=dv(inf,cat)}let f;
+ if(cat=='x')f=rt.split(',');else{const[a,b]=rt.split(';'),e=inf.endsWith('ar')?['e','es','e','emos','éis','en']:['a','as','a','amos','áis','an'];f=e.map((x,i)=>((i==3||i==4)?(b||a):a)+x)}
+ let note=NOTE[cat];if(cat=='x')note+=' '+f.join(', ')+'.';if(base)note+=' Приставочный глагол: спрягается так же, как '+base+'.';
+ return{inf,ru,f,cat,note}});
+const REG=V.filter(v=>v.cat=='r'),IRR=V.filter(v=>v.cat!='r');
+// режим 2: [тип, предложение, верный, ошибки x3, объяснение]
+const D2=[
+['Желание','Quiero que tú ___ conmigo al cine.','vengas','vienes','vengues','vendrás','Querer que + subjuntivo (разные подлежащие). Venir: основа teng-типа, veng-: vengas.'],
+['Надежда','Espero que mañana ___ buen tiempo.','haga','hace','hará','hagua','Esperar que + subjuntivo. Hacer → hag-: haga.'],
+['Эмоция','Me alegro de que vosotros ___ tan felices.','seáis','sois','seaís','seréis','Эмоция + que → subjuntivo. Ser: seáis (с ударением).'],
+['Эмоция','Siento que ella no ___ venir a la fiesta.','pueda','puede','puea','podrá','Sentir que (сожаление) + subjuntivo. Poder: pued- → pueda.'],
+['Надежда','Ojalá que mis padres ___ bien.','estén','están','esten','estarán','Ojalá (que) + subjuntivo. Estar: ударение в estén.'],
+['Контраст','Creo que Marta ___ razón.','tiene','tenga','tengue','tienga','Creer que в утверждении = уверенность → indicativo.'],
+['Контраст','No creo que Marta ___ razón.','tenga','tiene','tienga','tenge','No creer que = сомнение → subjuntivo. Tener: teng-.'],
+['Контраст','Quiero ___ a Madrid este verano.','viajar','que viaje','que viajo','viaje','Одно подлежащее (я хочу и я еду) → инфинитив, без que.'],
+['Желание','Quiero que mis amigos ___ a Madrid conmigo.','viajen','viajan','viajar','viajéis','Разные подлежащие → que + subjuntivo: viajen.'],
+['Контраст','Es verdad que el examen ___ difícil.','es','sea','esté','seas','Es verdad que = факт → indicativo.'],
+['Оценка','Es importante que ___ agua todos los días.','bebamos','bebemos','bebimos','bebáis','Es importante que + subjuntivo. Nosotros: bebamos.'],
+['Сомнение','Dudo que ella ___ la verdad.','diga','dice','dega','dijo','Dudar que + subjuntivo. Decir → dig-: diga.'],
+['Контраст','No dudo que ella ___ la verdad.','dice','diga','digue','dices','No dudar que = уверенность → indicativo.'],
+['Эмоция','Me gusta que ustedes ___ tan puntuales.','sean','son','sois','seán','Me gusta que + subjuntivo. Ustedes → sean.'],
+['Эмоция','Temo que el tren ___ con retraso.','llegue','llega','llegua','llegará','Temer que + subjuntivo. Llegar: g→gu перед e.'],
+['Желание','Quiero que tú ___ la ventana.','cierres','cierras','cerres','cieres','Cerrar: e→ie в tú. Окончание -es.'],
+['Надежда','Espero que (yo) ___ el examen.','apruebe','apruebo','aprobe','aprueba','Aprobar: o→ue в yo; -ar → -e.'],
+['Эмоция','Es una lástima que tú no ___ venir.','puedas','puedes','podas','puedras','Es una lástima que + subjuntivo. Poder → puedas.'],
+['Желание','Mi madre quiere que (yo) ___ la verdad.','sepa','sé','sabo','sepe','Saber: нерегулярная основа sep-.'],
+['Надежда','Espero que no (nosotros) ___ el vuelo.','perdamos','perdemos','pierdamos','perdimos','В nosotros корень e→ie не меняется: perdamos.'],
+['Эмоция','Siento que mis vecinos ___ tanto ruido.','hagan','hacen','hacan','hagen','Sentir que + subjuntivo. Hacer → hag- + -an.'],
+['Надежда','Ojalá que (nosotros) ___ más tiempo libre.','tengamos','tenemos','tengemos','tienemos','Ojalá que + subjuntivo. Tener → teng- + -amos.'],
+['Эмоция','Me alegra que tú ___ al concierto.','vayas','vas','vayes','veas','Ir → vaya, vayas… (-ar/-er/-ir окончания -a-типа).'],
+['Контраст','Estoy seguro de que Juan ___ pronto.','viene','venga','vengue','veng','Estar seguro de que = уверенность → indicativo.']];
+const GEN=[['Ж','Deseo que tú ___ mucho éxito.','tener',1,'Desear que'],['Ж','Mis padres desean que yo ___ medicina.','estudiar',0,'Desear que'],['Ж','Queremos que vosotros ___ a nuestra boda.','venir',4,'Querer que'],['Ж','Quiero que ellos ___ la puerta.','cerrar',5,'Querer que'],['Ж','La profesora quiere que nosotros ___ más.','leer',3,'Querer que'],['Ж','Mi jefe quiere que yo ___ el informe hoy.','entregar',0,'Querer que'],['Ж','Tengo ganas de que tú ___ a visitarme.','venir',1,'Tener ganas de que'],['Ж','Tengo ganas de que ellos ___ mi receta.','probar',5,'Tener ganas de que'],['Ж','Sueño con que mi hijo ___ un gran médico.','ser',2,'Soñar con que'],['Ж','Sueña con que sus amigos le ___ un regalo.','dar',5,'Soñar con que'],['Ж','Prefiero que tú ___ en casa esta noche.','dormir',1,'Preferir que'],['Ж','Prefieren que nosotros ___ por la mañana.','empezar',3,'Preferir que'],['Ж','Necesito que alguien me ___ con la mudanza.','ayudar',2,'Necesitar que'],['Ж','Te pido que me ___ la verdad.','decir',1,'Pedir que'],['Ж','Mi madre me pide que ___ la cocina.','limpiar',0,'Pedir que'],['Ж','¿Quieres que te ___ un café?','preparar',0,'Querer que'],['Ж','Quiero que ustedes ___ el menú.','elegir',5,'Querer que'],['Ж','Desean que el hotel ___ cerca del mar.','estar',2,'Desear que'],['Ж','Queremos que nuestros hijos ___ felices.','ser',5,'Querer que'],['Ж','Mi abuela quiere que yo ___ más fruta.','comer',0,'Querer que'],['Н','Espero que tú ___ buen viaje.','tener',1,'Esperar que'],['Н','Ojalá que Juan ___ pronto.','venir',2,'Ojalá (que)'],['Н','Ojalá que nosotros ___ el premio.','ganar',3,'Ojalá (que)'],['Н','Espero que vosotros ___ mucho en Roma.','disfrutar',4,'Esperar que'],['Н','Espero que mi hermana me ___ pronto.','llamar',2,'Esperar que'],['Н','Ojalá que ___ buen tiempo el sábado.','hacer',2,'Ojalá (que)'],['Н','Ojalá que ellos no ___ tarde.','llegar',5,'Ojalá (que)'],['Н','Espero que mi jefe me ___ un aumento.','dar',2,'Esperar que'],['Н','Ojalá que tú ___ con nosotros mañana.','comer',1,'Ojalá (que)'],['Н','Espero que mis amigos me ___ en el aeropuerto.','esperar',5,'Esperar que'],['Н','Ojalá que yo ___ la lotería.','ganar',0,'Ojalá (que)'],['Н','Espero que ellos ___ la dirección.','encontrar',5,'Esperar que'],['Н','Ojalá que todo ___ bien.','salir',2,'Ojalá (que)'],['Н','Espero que mi equipo no ___ el partido.','perder',2,'Esperar que'],['Н','Ojalá que nosotros ___ a tiempo.','llegar',3,'Ojalá (que)'],['Н','Espero que vosotros me ___ pronto.','escribir',4,'Esperar que'],['Э','Me alegro de que tú ___ aquí.','estar',1,'Alegrarse de que'],['Э','Me alegra que ellos ___ tan amables.','ser',5,'Alegrar que'],['Э','Me gusta que mi pareja ___ conmigo.','cocinar',2,'Gustar que'],['Э','Me encanta que vosotros ___ tan bien.','bailar',4,'Encantar que'],['Э','Me molesta que la gente ___ en el cine.','hablar',5,'Molestar que'],['Э','Siento mucho que tú ___ enfermo.','estar',1,'Sentir que'],['Э','Lamento que no ___ venir vosotros.','poder',4,'Lamentar que'],['Э','Temo que el vuelo ___ retraso.','tener',2,'Temer que'],['Э','Me da pena que tú ___ tan lejos.','vivir',1,'Dar pena que'],['Э','Estoy contento de que nosotros ___ juntos.','trabajar',3,'Estar contento de que'],['Э','Me sorprende que ella ___ tan joven.','conducir',2,'Sorprender que'],['Э','Me enfada que no me ___ la verdad.','decir',5,'Enfadar que'],['Э','Me preocupa que Ana ___ tan poco.','dormir',2,'Preocupar que'],['Э','Es una pena que nosotros no ___ más tiempo.','tener',3,'Es una pena que'],['Э','Me fastidia que ustedes siempre ___ las llaves.','perder',5,'Fastidiar que'],['Э','Es fantástico que tú ___ tantos idiomas.','saber',1,'Es fantástico que'],['Э','Me da rabia que mi vecino ___ la música tan alta.','poner',2,'Dar rabia que'],['Э','Qué bien que vosotros ___ vuestra casa.','construir',4,'Qué bien que'],['Э','Me alegro de que ella ___ la beca.','conseguir',2,'Alegrarse de que'],['Э','Siento que mis padres ___ tan lejos.','estar',5,'Sentir que'],['Э','Me encanta que tú ___ la guitarra.','tocar',1,'Encantar que'],['Э','Me da miedo que mi hijo ___ por la noche.','salir',2,'Dar miedo que'],['Э','Me hace feliz que mis amigos ___ a mi fiesta.','venir',5,'Hacer feliz que'],['Э','Me molesta que el vecino ___ en el balcón.','fumar',2,'Molestar que'],['Э','Me alegro de que Marta ___ la verdad.','saber',2,'Alegrarse de que'],['Э','Lamento que tú ___ tantos problemas.','sufrir',1,'Lamentar que'],['Э','Estoy encantada de que vosotros me ___ a la boda.','invitar',4,'Estar encantada de que'],['Э','Me sorprende que ellos no ___ nada.','oír',5,'Sorprender que']];
+const TG={'Ж':'Желание','Н':'Надежда','Э':'Эмоция'},SW={e:'a',a:'e',é:'á',á:'é'};
+D2.splice(0,D2.length,...D2.filter(r=>['Желание','Надежда','Эмоция'].includes(r[0])),...GEN.map(([t,s,inf,p,tr])=>{const v=V.find(x=>x.inf==inf),c=v.f[p],sw=c.replace(/([aeáé])(s|mos|is|n)?$/,(a,x,y)=>SW[x]+(y||''));
+ const w=[...new Set([sw,...sh(v.f.filter((_,i)=>i!=p))])].filter(x=>x!=c).slice(0,3);
+ return[TG[t],s,c,...w,tr+' + subjuntivo. '+v.note]}));
+const CASES={des:'Желания и надежды',emo:'Эмоции и оценка',inf:'Просьбы, приказы, советы',dud:'Сомнение и отрицание мнения',sup:'Предположение и неуверенность',fin:'Цель (para que…)',fut:'Будущее (cuando, hasta que…)',con:'Условия и уступки',rel:'Неопределённый антецедент'};let CASEL=[];
+const CL='llegar|a tiempo;venir|a mi casa;decir|la verdad;hacer|los deberes;estudiar|más;descansar|un poco;ayudar|a los demás;comer|bien;dormir|ocho horas;salir|temprano;leer|este libro;escribir|un correo;entender|la lección;volver|pronto;pagar|la cuenta;cerrar|la puerta;traer|el postre;llamar|a mamá;empezar|el trabajo;pedir|perdón;conducir|con cuidado;trabajar|menos;practicar|el piano;hablar|con el jefe;ir|al médico;estar|en casa;tener|paciencia;poner|la mesa;saber|la respuesta;ser|amable'.split(';').map(x=>x.split('|'));
+const SJ={1:['tú'],2:['ella','Ana','mi hermano','el profesor'],3:['nosotros'],4:['vosotros'],5:['ellos','mis amigos','los vecinos','ustedes']};
+const CD={des:`Quiero que {S} ___ {R}.|Querer que
+Deseo que {S} ___ {R}.|Desear que
+Espero que {S} ___ {R}.|Esperar que
+Ojalá {S} ___ {R}.|Ojalá
+Tengo ganas de que {S} ___ {R}.|Tener ganas de que
+Sueño con que {S} ___ {R}.|Soñar con que
+Prefiero que {S} ___ {R}.|Preferir que
+Mis padres quieren que yo ___ {R}.|Querer que|0
+Ojalá que {S} ___ {R} mañana.|Ojalá que
+Mi mayor deseo es que {S} ___ {R}.|Deseo es que`,
+emo:`Me alegra que {S} ___ {R}.|Alegrar que
+Me gusta que {S} ___ {R}.|Gustar que
+Me encanta que {S} ___ {R}.|Encantar que
+Me molesta que {S} ___ {R}.|Molestar que
+Siento que {S} ___ {R}.|Sentir que
+Lamento que {S} ___ {R}.|Lamentar que
+Temo que {S} ___ {R}.|Temer que
+Me sorprende que {S} ___ {R}.|Sorprender que
+Estoy contento de que {S} ___ {R}.|Estar contento de que
+Es una pena que {S} ___ {R}.|Es una pena que
+Me preocupa que {S} ___ {R}.|Preocupar que
+Me da miedo que {S} ___ {R}.|Dar miedo que
+A mis padres les alegra que yo ___ {R}.|Alegrar que|0`,
+inf:`Te pido que {S} ___ {R}.|Pedir que
+Te aconsejo que {S} ___ {R}.|Aconsejar que
+Os recomiendo que {S} ___ {R}.|Recomendar que
+Exijo que {S} ___ {R}.|Exigir que
+Te ordeno que {S} ___ {R}.|Ordenar que
+Es necesario que {S} ___ {R}.|Es necesario que
+Es importante que {S} ___ {R}.|Es importante que
+Hace falta que {S} ___ {R}.|Hacer falta que
+Te sugiero que {S} ___ {R}.|Sugerir que
+No permito que {S} ___ {R}.|Permitir que
+Es mejor que {S} ___ {R}.|Es mejor que
+El médico me aconseja que yo ___ {R}.|Aconsejar que|0`,
+dud:`Dudo que {S} ___ {R}.|Dudar que
+No creo que {S} ___ {R}.|No creer que
+No pienso que {S} ___ {R}.|No pensar que
+No es verdad que {S} ___ {R}.|No es verdad que
+No es cierto que {S} ___ {R}.|No es cierto que
+Niego que {S} ___ {R}.|Negar que
+No me parece que {S} ___ {R}.|No parecer que
+No estoy seguro de que {S} ___ {R}.|No estar seguro de que
+No imagino que {S} ___ {R}.|No imaginar que
+No es evidente que {S} ___ {R}.|No es evidente que
+No creo que yo ___ {R}.|No creer que|0`,
+sup:`Quizás {S} ___ {R}.|Quizás (неуверенность)
+Tal vez {S} ___ {R}.|Tal vez (неуверенность)
+Puede que {S} ___ {R}.|Puede que
+Es posible que {S} ___ {R}.|Es posible que
+Es probable que {S} ___ {R}.|Es probable que
+Es poco probable que {S} ___ {R}.|Es poco probable que
+Quizá {S} ___ {R} mañana.|Quizá (неуверенность)
+Es imposible que {S} ___ {R}.|Es imposible que
+Puede ser que {S} ___ {R}.|Puede ser que
+Acaso {S} ___ {R}.|Acaso
+Tal vez yo ___ {R}.|Tal vez (неуверенность)|0`,
+fin:`Te lo explico para que {S} ___ {R}.|Para que (цель)
+Lo repito a fin de que {S} ___ {R}.|A fin de que (цель)
+Habla despacio de modo que {S} ___ {R}.|De modo que (цель)
+Hemos preparado todo con el fin de que {S} ___ {R}.|Con el fin de que (цель)
+Te doy dinero para que {S} ___ {R}.|Para que (цель)
+Lo escribo de manera que {S} ___ {R}.|De manera que (цель)
+Te mando un mensaje para que {S} ___ {R}.|Para que (цель)
+Ahorramos para que {S} ___ {R}.|Para que (цель)
+Abro la ventana para que {S} ___ {R}.|Para que (цель)`,
+fut:`Te aviso cuando {S} ___ {R}.|Cuando (о будущем)
+En cuanto {S} ___ {R}, empezamos.|En cuanto (о будущем)
+Esperaremos hasta que {S} ___ {R}.|Hasta que
+Después de que {S} ___ {R}, nos vamos.|Después de que (о будущем)
+Antes de que {S} ___ {R}, hay que avisar.|Antes de que (всегда subj)
+Tan pronto como {S} ___ {R}, te llamo.|Tan pronto como (о будущем)
+Cuando {S} ___ {R}, será tarde.|Cuando (о будущем)
+Apenas {S} ___ {R}, saldremos.|Apenas (о будущем)
+Mientras {S} ___ {R}, esperaré.|Mientras (о будущем)
+Cuando yo ___ {R}, te lo diré.|Cuando (о будущем)|0`,
+con:`Iré contigo a menos que {S} ___ {R}.|A menos que
+Te lo cuento con tal de que {S} ___ {R}.|Con tal de que
+Salimos mañana a no ser que {S} ___ {R}.|A no ser que
+Llámame en caso de que {S} ___ {R}.|En caso de que
+Lo hago sin que {S} ___ {R}.|Sin que
+Aunque {S} ___ {R}, iremos.|Aunque (допущение)
+Te ayudaré siempre que {S} ___ {R}.|Siempre que (условие)
+Por mucho que {S} ___ {R}, no cambiaré de opinión.|Por mucho que
+Te presto el coche con la condición de que {S} ___ {R}.|Con la condición de que
+Puedes quedarte siempre y cuando {S} ___ {R}.|Siempre y cuando`,
+rel:`Busco a alguien que ___ {R}.|Busco a alguien que (неизвестный)|2
+No hay nadie que ___ {R}.|No hay nadie que|2
+¿Hay alguien aquí que ___ {R}?|¿Hay alguien que…? (неизвестный)|2
+Necesitamos un empleado que ___ {R}.|Necesitar un… que (неизвестный)|2
+Quiero un amigo que ___ {R}.|Querer un… que (неизвестный)|2
+No conozco a nadie que ___ {R}.|No conocer a nadie que|2
+Cualquiera que ___ {R} será bienvenido.|Cualquiera que|2
+Buscamos unos vecinos que ___ {R}.|Buscar unos… que (неизвестные)|5
+No tengo ningún amigo que ___ {R}.|No tener ningún… que|2
+Quien ___ {R}, que levante la mano.|Quien (любой)|2`};
+D2.forEach(r=>r[0]=r[0]=='Эмоция'?'emo':'des');
+Object.keys(CD).forEach((cs,ci)=>{const F=CD[cs].split('\n').map(l=>l.split('|'));
+ for(let k=0;k<50;k++){const[fr,lb,fp]=F[k%F.length],j=k/F.length|0,p=fp===undefined?1+(k+j)%5:+fp,[inf,rest]=CL[(k*7+j*11+ci*5)%CL.length],v=V.find(x=>x.inf==inf),ok=v.f[p],
+ sw=ok.replace(/([aeáé])(s|mos|is|n)?$/,(a,x,y)=>SW[x]+(y||'')),w=[...new Set([sw,...sh(v.f.filter((_,i)=>i!=p))])].filter(x=>x!=ok).slice(0,3),S0=SJ[p]||[''];
+ D2.push([cs,fr.replace('{S}',S0[(k>>1)%S0.length]).replace('{R}',rest),ok,...w,lb+' + subjuntivo. '+v.note])}});
+function pick2(){const n={};D2.forEach(r=>n[r[0]]=(n[r[0]]||0)+1);
+ $('#app').innerHTML=`<div class="top"><button class="link" onclick="home()">← Меню</button></div><h1>Выбери случаи</h1><p class="sub">Можно отметить несколько. В сессии 10 фраз.</p><div class="c">${Object.keys(CASES).map(k=>`<label style="display:flex;gap:10px;align-items:center;padding:7px 0"><input type="checkbox" class="cs" value="${k}" checked><span>${CASES[k]} <span style="color:var(--mut)">· ${n[k]}</span></span></label>`).join('')}<button class="link" onclick="const a=[...document.querySelectorAll('.cs')],v=!a.every(y=>y.checked);a.forEach(x=>x.checked=v)">Выбрать все / снять все</button></div><button class="go" onclick="start(2)">Начать</button>`}
+// режим 3: [ситуация, верное, ошибки x3, перевод/объяснение]
+const D3=[
+['Tu amiga Lucía tiene gripe y está en la cama desde ayer.','Que te mejores pronto.','Que te mejoras pronto.','Que te mejore pronto.','Que te mejorés pronto.','«Поправляйся скорее». Tú → te mejores (-ar → -es).'],
+['Mañana tu hermano tiene un examen muy importante.','Que te vaya bien en el examen.','Que te va bien en el examen.','Que te vayas bien en el examen.','Que te vaye bien en el examen.','«Пусть экзамен пройдёт хорошо». Ir → vaya (3 л., подлежащее — el examen, поэтому te vaya).'],
+['Tu compañero sale mañana de vacaciones en avión.','Que tengas buen viaje.','Que tienes buen viaje.','Que tengues buen viaje.','Que tenga buen viaje.','«Счастливого пути». Tener → teng- + -as.'],
+['Hoy es el cumpleaños de tu amigo Pablo.','Que cumplas muchos años.','Que cumples muchos años.','Que cumpla muchos años.','Que cumplir muchos años.','«Желаю дожить до многих лет». Tú → cumplas.'],
+['Tu amiga va a una fiesta esta noche.','Que lo pases bien.','Que lo pasas bien.','Que lo pasés bien.','Que lo pase bien.','«Хорошо повеселись». Pasar → pases.'],
+['Es tarde y tu hijo se va a la cama.','Que duermas bien.','Que duermes bien.','Que dormas bien.','Que duerma bien.','«Спи спокойно». Dormir: o→ue в tú → duermas.'],
+['Dos amigos tuyos se casan hoy. Les hablas a los dos.','Que seáis muy felices.','Que sois muy felices.','Que seaís muy felices.','Que seamos muy felices.','«Будьте очень счастливы». Vosotros → seáis.'],
+['Tu amiga empieza hoy en un trabajo nuevo.','Que tengas mucha suerte.','Que tienes mucha suerte.','Que tengues mucha suerte.','Que tengas mucho suerte.','«Удачи». Tener → tengas; suerte — женский род.'],
+['Tus primos (los dos) se van de viaje y conducen de noche.','Que conduzcáis con cuidado.','Que conducís con cuidado.','Que conducáis con cuidado.','Que conduzcan con cuidado.','«Ведите осторожно». Conducir → conduzc- (как yo conduzco); vosotros → conduzcáis.'],
+['Un médico habla con una señora mayor enferma (de usted).','Que se mejore pronto.','Que se mejora pronto.','Que se mejores pronto.','Que te mejore pronto.','Usted → se mejore. Te/-es — это уже tú.'],
+['Tu amigo espera la respuesta de la universidad.','Que te acepten.','Que te aceptan.','Que te acepta.','Que te aceptes.','«Чтобы тебя приняли». Подлежащее — ellos: acepten.'],
+['Tu compañera va a un concierto que le encanta.','Que disfrutes del concierto.','Que disfrutas del concierto.','Que disfrutés del concierto.','Que disfrute del concierto.','«Наслаждайся». Disfrutar → disfrutes.'],
+['Tu amiga viaja sola por primera vez y te despides de ella.','Que te cuides mucho.','Que te cuidas mucho.','Que te cuide mucho.','Que te cuidés mucho.','«Береги себя». Cuidarse → te cuides.'],
+['Tus abuelos pasan las fiestas de Navidad en el pueblo.','Que paséis unas felices fiestas.','Que pasáis unas felices fiestas.','Que pasaís unas felices fiestas.','Que pasen unas felices fiestas.','«Хороших праздников». Vosotros: pasar → paséis.']];
+function build(m){
+ if(m==1){const a=sh(REG).slice(0,5),b=sh(IRR).slice(0,5);return sh([...a,...b]).map(v=>({v,p:Math.random()*6|0}))}
+ const src=m==2?D2.filter(r=>CASEL.includes(r[0])):D3;
+ return sh(src).slice(0,10).map(r=>{const o=m==2?r.slice(1):r;const opts=sh(o.slice(m==2?1:1,m==2?5:5).concat([]));return{tag:m==2?CASES[r[0]]:'',txt:o[0],opts:sh(o.slice(1,5)),ok:o[1],ex:o[5]}})}
+let S;
+function home(){S=null;$('#app').innerHTML=`<h1>Presente de subjuntivo</h1><p class="sub">Тренажёр для испанского (Испания, с формой vosotros)</p>
+<button class="c m" onclick="start(1)"><b>1 · Спряжение</b><span>Впиши форму глагола. 10 карточек: 5 правильных и 5 неправильных (исключения, приставки)</span></button>
+<button class="c m" onclick="pick2()"><b>2 · Выбери форму в предложении</b><span>9 случаев употребления subjuntivo: выбери один или несколько и тренируйся</span></button>
+<button class="c m" onclick="start(3)"><b>3 · Устойчивые пожелания</b><span>Que te mejores, que tengas buen viaje… выбери подходящее и без ошибок</span></button>`}
+function start(m){if(m==2&&document.querySelector('.cs')){const b=[...document.querySelectorAll('.cs:checked')];if(!b.length)return;CASEL=b.map(x=>x.value)}S={m,i:0,ok:0,bad:[],q:build(m),ans:false};show()}
+function head(){const n=S.q.length;return`<div class="top"><button class="link" onclick="home()">← Меню</button><span>${S.i+1} / ${n} · верно: ${S.ok}</span></div><div class="bar"><i style="width:${S.i/n*100}%"></i></div>`}
+function show(){if(S.i>=S.q.length)return end();S.ans=false;S.m==1?card1():cardMC()}
+function card1(){const q=S.q[S.i];
+ $('#app').innerHTML=head()+`<div class="c"><div class="verb">${q.v.inf}</div><div class="ru">${q.v.ru}</div><div class="tense">Presente de subjuntivo</div><div class="pr">${PR[q.p]}</div>
+ <input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="введи форму глагола">
+ <div class="acc">${['á','é','í','ó','ú','ñ','ü'].map(c=>`<button onmousedown="event.preventDefault()" onclick="ins('${c}')">${c}</button>`).join('')}</div>
+ <button class="go" id="go" onclick="act1()">Проверить</button><div id="fb"></div></div>`;
+ $('#in').focus();$('#in').onkeydown=e=>{if(e.key=='Enter')act1()}}
+function ins(c){const i=$('#in');if(i.disabled)return;const s=i.selectionStart,e=i.selectionEnd;i.value=i.value.slice(0,s)+c+i.value.slice(e);i.focus();i.setSelectionRange(s+1,s+1)}
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function act1(){if(S.ans){S.i++;return show()}
+ const q=S.q[S.i],a=$('#in').value.trim().toLowerCase().replace(/\s+/g,' ');if(!a)return;
+ const right=q.v.f[q.p],ok=a==right;S.ans=true;$('#in').disabled=true;
+ if(ok)S.ok++;else S.bad.push(`${q.v.inf} (${PR[q.p]}) → ${right}`);
+ let h;if(ok)h=`<b>✓ Верно: ${right}</b>${q.v.note}`;
+ else{let hint=strip(a)==strip(right)?'Проверь ударение и написание (ñ/ü/accent). ':'';
+  h=`<b>✗ Правильно: ${right}</b>${hint}${q.v.note}`}
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${h}</div>`;$('#go').textContent='Дальше →'}
+function cardMC(){const q=S.q[S.i];
+ const t=S.m==2?q.txt.replace('___','<span class="gap" id="gp">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'):q.txt;
+ $('#app').innerHTML=head()+`<div class="c">${q.tag?`<span class="chip">${q.tag}</span>`:'<span class="chip">Ситуация</span>'}<div class="s">${t}</div>${S.m==3?'<div class="tense" style="margin-bottom:10px">Какое пожелание подходит?</div>':''}
+ ${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o}</button>`).join('')}<div id="fb"></div></div>`}
+function pick(i){if(S.ans)return;S.ans=true;const q=S.q[S.i],b=document.querySelectorAll('.opt'),ok=q.opts[i]==q.ok;
+ b.forEach((x,j)=>{x.disabled=true;if(q.opts[j]==q.ok)x.classList.add('ok')});
+ if(ok)S.ok++;else{b[i].classList.add('no');S.bad.push(q.txt.replace('___','['+q.ok+']')+(S.m==3?' → '+q.ok:''))}
+ if($('#gp'))$('#gp').textContent=q.ok;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✓ Верно':'✗ Нет, правильно: '+q.ok}</b>${q.ex}</div><button class="go" onclick="S.i++;show()">Дальше →</button>`}
+function end(){const n=S.q.length;
+ $('#app').innerHTML=`<div class="c"><div class="tense">Результат</div><div class="big">${S.ok} / ${n}</div>${S.bad.length?`<b>Повтори:</b><ul>${S.bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Без ошибок, ¡enhorabuena! 🎉</p>'}
+ <button class="go" onclick="start(${S.m})">Ещё раз (новый набор)</button><button class="go sec" onclick="home()">В меню</button></div>`}
+home();
+</script></body></html>
